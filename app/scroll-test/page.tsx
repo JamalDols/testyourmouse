@@ -36,6 +36,7 @@ export default function ScrollTestPage() {
       <ScrollTest />
 
       <SeoContent
+        path="/scroll-test"
         title="Mouse Scroll Wheel Test"
         description="A diagnostic tool to measure scroll wheel speed (pixels/sec) and verify the precision of your mouse encoder."
         whatIsIt={{

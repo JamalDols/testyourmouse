@@ -1,6 +1,6 @@
 # Professional Tools
 
-These are the advanced testing tools available with PRO unlock.
+These are the advanced testing tools shown on /pro-tools. All of them are free.
 
 ## Available Tools
 

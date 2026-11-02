@@ -36,6 +36,7 @@ export default function DoubleClickPage() {
       <DoubleClickTest />
 
       <SeoContent
+        path="/double-click"
         title="Mouse Double Click Test"
         description="A specialized tool to detect unintended double clicks caused by faulty mouse switches or debounce issues."
         whatIsIt={{

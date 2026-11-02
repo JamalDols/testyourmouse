@@ -36,6 +36,7 @@ export default function ClickVisualizerPage() {
       <ClickVisualizer />
 
       <SeoContent
+        path="/click-visualizer"
         title="Mouse Click Visualizer"
         description="A professional tool to visualize mouse clicks, test button functionality, and monitor polling rate stability in real-time."
         whatIsIt={{

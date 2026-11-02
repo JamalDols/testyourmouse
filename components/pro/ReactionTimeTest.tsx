@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Card } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Zap, Clock, TrendingDown } from "lucide-react";
+import { ShareResult } from "../ShareResult";
 
 type TestState = "idle" | "waiting" | "ready" | "clicked" | "too-early";
 
@@ -27,7 +28,7 @@ export function ReactionTimeTest() {
 
     setTimeout(() => {
       setTestState("ready");
-      setStartTime(Date.now());
+      setStartTime(performance.now());
     }, randomDelay);
   };
 
@@ -39,7 +40,7 @@ export function ReactionTimeTest() {
     }
 
     if (testState === "ready") {
-      const time = Date.now() - startTime;
+      const time = Math.round(performance.now() - startTime);
       setReactionTime(time);
       setResults((prev) => [time, ...prev].slice(0, 10));
       setTestState("clicked");
@@ -97,7 +98,7 @@ export function ReactionTimeTest() {
         <p className="text-gray-400 font-mono text-sm">// Click when the screen turns green</p>
       </div>
 
-      <Card className={`p-8 text-center h-96 flex items-center justify-center cursor-pointer transition-all ${getBackgroundColor()}`} onClick={testState === "idle" ? startTest : handleClick}>
+      <Card className={`p-8 text-center h-96 flex items-center justify-center cursor-pointer transition-all ${getBackgroundColor()}`} onMouseDown={testState === "idle" ? startTest : handleClick}>
         <div>
           <Zap
             className={`w-24 h-24 mx-auto mb-4 ${
@@ -143,6 +144,12 @@ export function ReactionTimeTest() {
           <p className="text-xs text-gray-500 font-mono">ms</p>
         </Card>
       </div>
+
+      {results.length > 0 && (
+        <div className="text-center">
+          <ShareResult test="reaction" score={Math.round(averageTime)} />
+        </div>
+      )}
 
       <Card className="p-4 bg-[#12121a] border-cyan-500/30">
         <h3 className="mb-4 text-cyan-400 tracking-wide">[RESULTS_HISTORY]</h3>

@@ -5,6 +5,7 @@ import { Card } from "./ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
 import { Badge } from "./ui/badge";
 import { Timer, Trophy } from "lucide-react";
+import { ShareResult } from "./ShareResult";
 
 interface CPSResult {
   id: number;
@@ -139,6 +140,12 @@ export function CPSTest() {
             </div>
           </div>
         </div>
+
+        {!isActive && results.length > 0 && (
+          <div className="mt-6">
+            <ShareResult test="cps" score={results[0].cps} />
+          </div>
+        )}
       </Card>
 
       <Card className="p-4 bg-[#12121a] border-cyan-500/30">

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Card } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Target, Award, RotateCcw } from "lucide-react";
+import { ShareResult } from "../ShareResult";
 
 interface Target {
   id: number;
@@ -165,9 +166,12 @@ export function PixelPerfectTest() {
                   <Award className="w-24 h-24 mx-auto mb-4 text-green-400 animate-pulse" />
                   <p className="text-3xl font-mono text-green-400 mb-2">[COMPLETE!]</p>
                   <p className="text-xl text-cyan-400 font-mono mb-6">ACCURACY: {accuracy}%</p>
-                  <button onClick={reset} className="px-6 py-3 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-400 rounded-lg transition-all font-mono tracking-wider">
-                    [TRY_AGAIN]
-                  </button>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <button onClick={reset} className="px-6 py-3 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-400 rounded-lg transition-all font-mono tracking-wider">
+                      [TRY_AGAIN]
+                    </button>
+                    {accuracy > 0 && <ShareResult test="aim" score={accuracy} />}
+                  </div>
                 </div>
               </div>
             )}

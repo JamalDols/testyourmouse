@@ -11,10 +11,3 @@ export const stripe = new Stripe(stripeConfig.secretKey, {
   typescript: true,
 });
 
-// Helper to format price for display
-export function formatPrice(amount: number, currency: string = "usd"): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: currency.toUpperCase(),
-  }).format(amount / 100);
-}

@@ -449,3 +449,47 @@ Si necesitas ayuda con alguna de estas tareas, puedes:
 - Preguntar en comunidades de desarrollo web
 
 **¡Buena suerte con el lanzamiento! 🚀**
+
+---
+
+## 🤖 Visibilidad en buscadores de IA (noviembre 2026)
+
+### 1. Bing Webmaster Tools (ChatGPT search y Copilot usan el índice de Bing)
+
+1. Entra en https://www.bing.com/webmasters con tu cuenta Microsoft.
+2. Elige **Importar desde Google Search Console**: verifica el sitio y trae el sitemap sin tocar código.
+3. Comprueba en **Sitemaps** que aparece `https://testyourmouse.com/sitemap.xml`.
+
+### 2. IndexNow (avisar a Bing de páginas nuevas o cambiadas)
+
+- Clave: `public/7a5357b80c52b33422b44bd6e3c0eca6.txt` (no la borres ni la renombres).
+- Tras cada deploy a producción ejecuta:
+
+```bash
+npm run indexnow
+```
+
+Debe responder `200` o `202`. Envía todas las URLs del sitemap de producción.
+
+### 3. Stripe (tras eliminar el pago de Pro)
+
+- En el dashboard de Stripe, **elimina el endpoint de webhook** que apuntaba a `/api/webhook`. La ruta ya no existe y Stripe registrará errores.
+- Puedes borrar de Vercel las variables `STRIPE_PRICE_ID`, `STRIPE_PRODUCT_ID`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `RESEND_API_KEY`, `MAILGUN_*` y el secreto JWT. Solo las donaciones siguen necesitando `STRIPE_SECRET_KEY` y `NEXT_PUBLIC_BASE_URL`.
+
+### 4. Menciones externas (lo que más influye en que una IA te cite)
+
+Publica desde tus cuentas y respeta las normas de autopromoción de cada sitio.
+
+**AlternativeTo** (https://alternativeto.net): añade TestYourMouse como alternativa a "Mouse Tester", "CPS Test" y "Keyboard Tester".
+
+> TestYourMouse is a free set of browser tools to test mice and keyboards: CPS test, double click test, polling rate test, DPI analyzer, sensitivity converter, reaction time, aim test, scroll wheel, jitter and keyboard ghosting. No sign-up, no download, everything runs locally in the browser.
+
+**Reddit** (r/MouseReview, r/MechanicalKeyboards, r/FPSAimTrainer; lee primero las normas de cada uno):
+
+> **I built a free browser tool to check real mouse DPI and polling rate**
+>
+> Most online "polling rate" tests only measure your monitor refresh rate because the browser groups mouse events per frame. This one uses `pointerrawupdate` in Chrome/Edge to count every report, and the DPI analyzer uses raw pointer lock input so Windows pointer speed doesn't skew the result. Also has double click, jitter, keyboard rollover and a CS2/Valorant sensitivity converter. No account needed. Feedback welcome: https://testyourmouse.com
+
+**Product Hunt**: tagline "Free browser tools to test your mouse and keyboard". Usa la misma descripción que en AlternativeTo.
+
+**Directorios de herramientas**: Toolify, SaaSHub y listas "awesome" de GitHub sobre gaming peripherals.

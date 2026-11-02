@@ -4,14 +4,14 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "CPS Test - Check Your Clicks Per Second Speed",
-  description: "Test your clicking speed with our CPS Test (Clicks Per Second). Challenge yourself in 1, 3, 5, or 10-second modes and improve your gaming performance.",
+  description: "Test your clicking speed with our CPS Test (Clicks Per Second). Challenge yourself in 1, 5, 10 or 30-second modes and improve your gaming performance.",
   keywords: ["cps test", "clicks per second", "click speed test", "mouse speed test", "clicking speed", "cps counter", "gaming mouse test"],
   alternates: {
     canonical: "https://testyourmouse.com/cps-test",
   },
   openGraph: {
     title: "CPS Test - Check Your Clicks Per Second Speed",
-    description: "Test your clicking speed with our CPS Test (Clicks Per Second). Challenge yourself in 1, 3, 5, or 10-second modes and improve your gaming performance.",
+    description: "Test your clicking speed with our CPS Test (Clicks Per Second). Challenge yourself in 1, 5, 10 or 30-second modes and improve your gaming performance.",
     url: "https://testyourmouse.com/cps-test",
     type: "website",
     images: [
@@ -36,6 +36,7 @@ export default function CpsTestPage() {
       <CPSTest />
 
       <SeoContent
+        path="/cps-test"
         title="CPS Test (Clicks Per Second)"
         description="A competitive tool to measure your mouse clicking speed over various time intervals. Essential for gamers to benchmark their performance."
         whatIsIt={{

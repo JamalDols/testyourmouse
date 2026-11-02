@@ -3,12 +3,10 @@
 import Link from "next/link";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { Mouse, Zap, Target, MousePointer2, Activity, Gauge, Lock, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { Mouse, Zap, Target, MousePointer2, Activity, Gauge, ArrowRight, CheckCircle2, Sparkles, Timer, Crosshair, TrendingUp, Ruler, SlidersHorizontal, Keyboard } from "lucide-react";
 import { trackToolAccess } from "@/lib/analytics";
-import { usePrice } from "@/hooks/usePrice";
 
 export function Home() {
-  const { price, mounted } = usePrice();
   return (
     <div className="max-w-5xl mx-auto space-y-12">
       {/* Hero Section */}
@@ -23,13 +21,15 @@ export function Home() {
         </div>
 
         <div className="space-y-3">
-          <h1 id="hero-heading" className="text-4xl md:text-5xl">
-            <span className="text-cyan-400" aria-hidden="true">
-              &gt;_
-            </span>{" "}
-            TestYourMouse
+          <h1 id="hero-heading" className="text-4xl md:text-5xl space-y-3">
+            <span className="block">
+              <span className="text-cyan-400" aria-hidden="true">
+                &gt;_
+              </span>{" "}
+              TestYourMouse
+            </span>
+            <span className="block text-xl text-purple-400 font-mono tracking-wide">Free online mouse test: clicks, polling rate, sensor and more</span>
           </h1>
-          <p className="text-xl text-purple-400 font-mono tracking-wide">The professional suite to test your mouse</p>
         </div>
 
         <p className="text-gray-300 max-w-2xl mx-auto leading-relaxed">
@@ -166,16 +166,93 @@ export function Home() {
             </Card>
           </Link>
 
+          <Link href="/polling-rate-test" onClick={() => trackToolAccess("polling-rate-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Gauge className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Polling Rate Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Measure your mouse polling rate in Hz and verify your 1000, 4000 or 8000 Hz setting.</p>
+            </Card>
+          </Link>
+          <Link href="/reaction-time-test" onClick={() => trackToolAccess("reaction-time-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Timer className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Reaction Time Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Click when the screen turns green and measure your reaction speed in milliseconds.</p>
+            </Card>
+          </Link>
+          <Link href="/aim-test" onClick={() => trackToolAccess("aim-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Crosshair className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Aim Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Hit small random targets to measure your mouse accuracy and precision.</p>
+            </Card>
+          </Link>
+          <Link href="/dpi-analyzer" onClick={() => trackToolAccess("dpi-analyzer")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Ruler className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">DPI Analyzer</h3>
+              </div>
+              <p className="text-sm text-gray-400">Find your mouse's real DPI by moving it a known distance along a ruler.</p>
+            </Card>
+          </Link>
+          <Link href="/sensitivity-converter" onClick={() => trackToolAccess("sensitivity-converter")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <SlidersHorizontal className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Sensitivity Converter</h3>
+              </div>
+              <p className="text-sm text-gray-400">Convert sensitivity between CS2, Valorant, Apex and more. Get eDPI and cm/360.</p>
+            </Card>
+          </Link>
+          <Link href="/keyboard-test" onClick={() => trackToolAccess("keyboard-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Keyboard className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Keyboard Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Check every key works and measure rollover to detect ghosting.</p>
+            </Card>
+          </Link>
+          <Link href="/spacebar-counter" onClick={() => trackToolAccess("spacebar-counter")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Timer className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Spacebar Counter</h3>
+              </div>
+              <p className="text-sm text-gray-400">How many times can you press space in 10 seconds? Find out.</p>
+            </Card>
+          </Link>
           <Link href="/pro-tools" onClick={() => trackToolAccess("pro-tools")}>
             <Card className="p-6 bg-gradient-to-br from-purple-500/10 to-cyan-500/10 border-purple-500/50 hover:border-purple-500 transition-all glow-purple group cursor-pointer h-full">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 bg-purple-500/20 rounded-lg border border-purple-500/50 group-hover:border-purple-500/70 transition-colors">
-                  <Lock className="w-5 h-5 text-purple-400" />
+                  <TrendingUp className="w-5 h-5 text-purple-400" />
                 </div>
-                <h3 className="text-purple-400 font-mono">Pro Tools</h3>
-                <Badge className="bg-purple-500/20 text-purple-400 border-purple-500/50 font-mono text-xs">{mounted ? price.formatted : "$4.99"}</Badge>
+                <h3 className="text-purple-400 font-mono">Advanced Tools</h3>
+                <Badge className="bg-purple-500/20 text-purple-400 border-purple-500/50 font-mono text-xs">FREE</Badge>
               </div>
-              <p className="text-sm text-gray-400">Advanced professional tools: Reaction Time, Sensor Analysis, Response Graph and more.</p>
+              <p className="text-sm text-gray-400">Sensor velocity analysis, click interval graph and all advanced tests in one place.</p>
             </Card>
           </Link>
         </div>
@@ -189,7 +266,7 @@ export function Home() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <div className="flex items-center gap-2 text-sm text-gray-400 font-mono">
             <ArrowRight className="w-4 h-4 text-cyan-400" />
-            <span>Select a tab above to get started</span>
+            <span>Select a tool above to get started</span>
           </div>
         </div>
 
