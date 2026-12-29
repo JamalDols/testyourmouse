@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { Mouse, Zap, Target, MousePointer2, Activity, Gauge, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { Mouse, Zap, Target, MousePointer2, Activity, Gauge, MousePointerClick, Ruler, Timer, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { trackToolAccess } from "@/lib/analytics";
 import { AdUnit } from "./AdUnit";
 import { FaqSection } from "./FaqSection";
@@ -187,6 +187,54 @@ export function Home() {
                 <h3 className="text-cyan-400 font-mono">Reaction Time Test</h3>
               </div>
               <p className="text-sm text-gray-400">Measure your reflexes in milliseconds, with your average and best time.</p>
+            </Card>
+          </Link>
+
+          <Link href="/ghost-click-test" onClick={() => trackToolAccess("ghost-click-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <MousePointerClick className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Ghost Click Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Find out if your mouse clicks on its own when nobody is touching it.</p>
+            </Card>
+          </Link>
+
+          <Link href="/mouse-latency-test" onClick={() => trackToolAccess("mouse-latency-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Timer className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Mouse Latency Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Measure the delay between your click and the response on screen.</p>
+            </Card>
+          </Link>
+
+          <Link href="/angle-snapping-test" onClick={() => trackToolAccess("angle-snapping-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Ruler className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">Angle Snapping Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">Draw a few lines and check if your mouse is straightening them.</p>
+            </Card>
+          </Link>
+
+          <Link href="/1-second-cps-test" onClick={() => trackToolAccess("1-second-cps-test")}>
+            <Card className="p-6 bg-[#12121a] border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:glow-cyan group cursor-pointer h-full">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-cyan-500/10 rounded-lg border border-cyan-500/30 group-hover:border-cyan-500/50 transition-colors">
+                  <Zap className="w-5 h-5 text-cyan-400" />
+                </div>
+                <h3 className="text-cyan-400 font-mono">1 Second CPS Test</h3>
+              </div>
+              <p className="text-sm text-gray-400">See how many clicks you can fit into a single second.</p>
             </Card>
           </Link>
 

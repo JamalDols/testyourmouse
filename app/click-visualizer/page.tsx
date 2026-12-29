@@ -3,14 +3,14 @@ import { SeoContent } from "@/components/SeoContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mouse Button Test - Click Visualizer & Counter",
+  title: "Mouse Click Visualizer - Online Mouse Click Test",
   description: "Test every mouse button online. See left, right, middle and side clicks in real time, with a counter for each button and a log of every click.",
   keywords: ["click visualizer", "mouse click test", "button test", "click counter", "mouse button checker"],
   alternates: {
     canonical: "https://testyourmouse.com/click-visualizer",
   },
   openGraph: {
-    title: "Mouse Button Test - Click Visualizer & Counter",
+    title: "Mouse Click Visualizer - Online Mouse Click Test",
     description: "Test every mouse button online. See left, right, middle and side clicks in real time, with a counter for each button and a log of every click.",
     url: "https://testyourmouse.com/click-visualizer",
     type: "website",

@@ -3,14 +3,14 @@ import { SeoContent } from "@/components/SeoContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mouse Tracking & Jitter Test - Check Sensor Accuracy",
+  title: "Mouse Jitter Test - Check Sensor Tracking Online",
   description: "Analyze your mouse sensor performance. Test for jitter, angle snapping, and tracking consistency to ensure pixel-perfect aim.",
   keywords: ["jitter test", "tracking test", "mouse accuracy", "sensor test", "mouse precision", "tracking accuracy", "gaming mouse sensor"],
   alternates: {
     canonical: "https://testyourmouse.com/tracking-jitter",
   },
   openGraph: {
-    title: "Mouse Tracking & Jitter Test - Check Sensor Accuracy",
+    title: "Mouse Jitter Test - Check Sensor Tracking Online",
     description: "Analyze your mouse sensor performance. Test for jitter, angle snapping, and tracking consistency to ensure pixel-perfect aim.",
     url: "https://testyourmouse.com/tracking-jitter",
     type: "website",

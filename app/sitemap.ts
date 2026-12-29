@@ -16,6 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/tracking-jitter", priority: 0.8 },
     { path: "/polling-rate-test", priority: 0.8 },
     { path: "/reaction-time-test", priority: 0.8 },
+    { path: "/ghost-click-test", priority: 0.8 },
+    { path: "/mouse-latency-test", priority: 0.8 },
+    { path: "/angle-snapping-test", priority: 0.8 },
+    { path: "/1-second-cps-test", priority: 0.8 },
     { path: "/pro-tools", priority: 0.7 },
     { path: "/privacy-policy", priority: 0.3 },
   ];

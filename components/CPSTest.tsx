@@ -14,11 +14,11 @@ interface CPSResult {
   timestamp: string;
 }
 
-export function CPSTest() {
+export function CPSTest({ defaultDuration = 5 }: { defaultDuration?: number }) {
   const [isActive, setIsActive] = useState(false);
   const [clicks, setClicks] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(5);
-  const [selectedDuration, setSelectedDuration] = useState(5);
+  const [timeLeft, setTimeLeft] = useState(defaultDuration);
+  const [selectedDuration, setSelectedDuration] = useState(defaultDuration);
   const [results, setResults] = useState<CPSResult[]>([]);
   const [isCoolingDown, setIsCoolingDown] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);

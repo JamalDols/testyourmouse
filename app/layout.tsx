@@ -157,6 +157,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* Footer */}
             <footer className="border-t border-cyan-500/20 mt-16 py-8" role="contentinfo">
               <div className="max-w-7xl mx-auto px-4 text-center text-sm text-cyan-400/50">
+                <nav aria-label="More tests" className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+                  <Link href="/ghost-click-test" className="hover:text-cyan-400 transition-colors">
+                    Ghost Click Test
+                  </Link>
+                  <Link href="/mouse-latency-test" className="hover:text-cyan-400 transition-colors">
+                    Mouse Latency Test
+                  </Link>
+                  <Link href="/angle-snapping-test" className="hover:text-cyan-400 transition-colors">
+                    Angle Snapping Test
+                  </Link>
+                  <Link href="/1-second-cps-test" className="hover:text-cyan-400 transition-colors">
+                    1 Second CPS Test
+                  </Link>
+                </nav>
                 <p>© 2027 TestYourMouse.com • Made with ❤️ for gamers and tech enthusiasts</p>
                 <p className="mt-2 flex justify-center gap-4">
                   <Link href="/privacy-policy" className="hover:text-cyan-400 transition-colors">
