@@ -25,6 +25,7 @@ export function SensorAnalysis() {
 
   const startTracking = () => {
     setIsTracking(true);
+    lastPositionRef.current = { x: 0, y: 0, time: 0 };
     setMouseData([]);
     setMaxVelocity(0);
     setAvgVelocity(0);
@@ -45,16 +46,19 @@ export function SensorAnalysis() {
     const currentTime = Date.now();
     const timeDelta = currentTime - lastPositionRef.current.time;
 
-    if (timeDelta > 0) {
+    const isFirstSample = lastPositionRef.current.time === 0;
+
+    if (timeDelta > 0 && !isFirstSample) {
       const dx = e.clientX - lastPositionRef.current.x;
       const dy = e.clientY - lastPositionRef.current.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
       const velocity = (distance / timeDelta) * 1000; // pixels per second
 
+      const rect = e.currentTarget.getBoundingClientRect();
       const newData: MouseData = {
         timestamp: currentTime,
-        x: e.clientX,
-        y: e.clientY,
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
         velocity: velocity,
       };
 
@@ -72,13 +76,6 @@ export function SensorAnalysis() {
       time: currentTime,
     };
   };
-
-  const calculateCPI = () => {
-    // Estimated counts per inch based on DPI
-    return Math.round(dpi * 1.1); // Approximate conversion
-  };
-
-  const estimatedPollRate = mouseData.length > 10 ? Math.round(1000 / ((mouseData[mouseData.length - 1].timestamp - mouseData[0].timestamp) / mouseData.length)) : pollRate;
 
   const getVelocityColor = (velocity: number) => {
     if (velocity < 100) return "text-green-400";
@@ -162,7 +159,7 @@ export function SensorAnalysis() {
 
         {/* Velocity trail visualization */}
         {isTracking && mouseData.length > 1 && (
-          <svg className="absolute inset-0 pointer-events-none">
+          <svg className="absolute inset-0 w-full h-full pointer-events-none">
             {mouseData.slice(-50).map((point, i, arr) => {
               if (i === 0) return null;
               const prevPoint = arr[i - 1];
@@ -219,16 +216,8 @@ export function SensorAnalysis() {
               <span className="text-cyan-400">{dpi}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-400">CPI:</span>
-              <span className="text-cyan-400">{calculateCPI()}</span>
-            </div>
-            <div className="flex justify-between">
               <span className="text-gray-400">Poll Rate:</span>
               <span className="text-purple-400">{pollRate} Hz</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-400">Measured Rate:</span>
-              <span className="text-purple-400">{estimatedPollRate} Hz</span>
             </div>
           </div>
         </Card>

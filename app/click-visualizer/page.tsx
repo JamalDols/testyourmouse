@@ -3,15 +3,15 @@ import { SeoContent } from "@/components/SeoContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mouse Click Visualizer - Test Mouse Buttons & Polling Rate",
-  description: "Visualize your mouse clicks in real-time. Test left, right, and middle buttons, detect double clicks, and monitor polling rate stability.",
+  title: "Mouse Button Test - Click Visualizer & Counter",
+  description: "Test every mouse button online. See left, right, middle and side clicks in real time, with a counter for each button and a log of every click.",
   keywords: ["click visualizer", "mouse click test", "button test", "click counter", "mouse button checker"],
   alternates: {
     canonical: "https://testyourmouse.com/click-visualizer",
   },
   openGraph: {
-    title: "Mouse Click Visualizer - Test Mouse Buttons & Polling Rate",
-    description: "Visualize your mouse clicks in real-time. Test left, right, and middle buttons, detect double clicks, and monitor polling rate stability.",
+    title: "Mouse Button Test - Click Visualizer & Counter",
+    description: "Test every mouse button online. See left, right, middle and side clicks in real time, with a counter for each button and a log of every click.",
     url: "https://testyourmouse.com/click-visualizer",
     type: "website",
     images: [
@@ -30,18 +30,19 @@ export default function ClickVisualizerPage() {
     <div className="space-y-12">
       <div className="text-center space-y-4">
         <h1 className="text-4xl font-bold text-cyan-400">Mouse Click Visualizer</h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">Visualize your mouse clicks and movement in real-time. Detect double clicks, monitor polling rate, and verify button functionality.</p>
+        <p className="text-gray-400 max-w-2xl mx-auto">Click inside the area with every button of your mouse. Each click is counted and logged in real time.</p>
       </div>
 
       <ClickVisualizer />
 
       <SeoContent
+        path="/click-visualizer"
         title="Mouse Click Visualizer"
-        description="A professional tool to visualize mouse clicks, test button functionality, and monitor polling rate stability in real-time."
+        description="A tool to check that every mouse button registers, with a counter per button and a log of every click."
         whatIsIt={{
           title: "What is the Click Visualizer?",
           content:
-            "The Click Visualizer is a diagnostic tool that renders every mouse interaction on your screen. It captures button presses (Left, Right, Middle, Side buttons) and movement data to help you verify if your mouse is communicating correctly with your computer. It's particularly useful for detecting 'ghost clicks' or confirming that a specific button is registering input.",
+            "The Click Visualizer is a diagnostic tool that renders every mouse interaction on your screen. It captures button presses (Left, Right, Middle, Side buttons) to help you verify if your mouse is communicating correctly with your computer. It's particularly useful for detecting 'ghost clicks' or confirming that a specific button is registering input.",
         }}
         whyItFails={{
           title: "Common Mouse Failures",
@@ -51,7 +52,7 @@ export default function ClickVisualizerPage() {
         howToInterpret={{
           title: "How to Interpret the Results",
           content:
-            "Watch the event log as you click. A healthy mouse should register exactly one 'MouseDown' and one 'MouseUp' event for each physical click. If you see 'Double Click' warnings appearing when you only clicked once, your mouse switch is likely failing. The Polling Rate graph should remain relatively stable (e.g., near 1000Hz for gaming mice) during continuous movement; significant drops may indicate sensor or USB port issues.",
+            "Watch the event log as you click. A healthy mouse adds exactly one entry for each physical click. If one press adds two entries, the switch is probably failing: confirm it with the Double Click Test. If a button adds nothing, check that your mouse software hasn't assigned it to another action.",
         }}
         faqs={[
           {

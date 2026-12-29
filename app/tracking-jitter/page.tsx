@@ -36,6 +36,7 @@ export default function TrackingPage() {
       <TrackingJitter />
 
       <SeoContent
+        path="/tracking-jitter"
         title="Mouse Sensor Tracking & Jitter Test"
         description="Advanced analysis tool for mouse sensors. Detects cursor jitter, angle snapping prediction, and tracking anomalies."
         whatIsIt={{

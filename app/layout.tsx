@@ -7,6 +7,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/CookieConsent";
 import { NavLink } from "@/components/NavLink";
 import { DonationButton } from "@/components/DonationButton";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { Mouse } from "lucide-react";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -20,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://testyourmouse.com"),
   title: {
-    default: "TestYourMouse - Test your mouse like a pro | Free Tools",
+    default: "Mouse Test Online - Check Clicks, Scroll & Sensor | TestYourMouse",
     template: "%s | TestYourMouse",
   },
   description:
@@ -88,21 +90,14 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.json",
-  alternates: {
-    canonical: "https://testyourmouse.com",
-  },
   other: {
-    "google-adsense-account": "ca-pub-7341280665681657",
+    "google-adsense-account": ADSENSE_CLIENT,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
       <body className={jetbrainsMono.className}>
         <ProProvider>
           <div className="min-h-screen">
@@ -119,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {/* Navigation */}
               <nav className="border-t border-cyan-500/20" role="navigation" aria-label="Main navigation">
                 <div className="max-w-7xl mx-auto px-4">
-                  <ul className="flex flex-wrap gap-2 py-3 justify-center">
+                  <ul className="flex flex-wrap gap-1 py-3 justify-center">
                     <li>
                       <NavLink href="/">Home</NavLink>
                     </li>
@@ -127,7 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       <NavLink href="/click-visualizer">Click Visualizer</NavLink>
                     </li>
                     <li>
-                      <NavLink href="/double-click">Double Click Test</NavLink>
+                      <NavLink href="/double-click">Double Click</NavLink>
                     </li>
                     <li>
                       <NavLink href="/cps-test">CPS Test</NavLink>
@@ -137,6 +132,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </li>
                     <li>
                       <NavLink href="/tracking-jitter">Tracking & Jitter</NavLink>
+                    </li>
+                    <li>
+                      <NavLink href="/polling-rate-test">Polling Rate</NavLink>
+                    </li>
+                    <li>
+                      <NavLink href="/reaction-time-test">Reaction Time</NavLink>
                     </li>
                     <li>
                       <NavLink href="/pro-tools" isPro>
@@ -156,11 +157,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* Footer */}
             <footer className="border-t border-cyan-500/20 mt-16 py-8" role="contentinfo">
               <div className="max-w-7xl mx-auto px-4 text-center text-sm text-cyan-400/50">
-                <p>© 2025 TestYourMouse.com • Made with ❤️ for gamers and tech enthusiasts</p>
-                <p className="mt-2">
+                <p>© 2027 TestYourMouse.com • Made with ❤️ for gamers and tech enthusiasts</p>
+                <p className="mt-2 flex justify-center gap-4">
                   <Link href="/privacy-policy" className="hover:text-cyan-400 transition-colors">
                     Privacy Policy
                   </Link>
+                  <CookieSettingsButton />
                 </p>
               </div>
             </footer>

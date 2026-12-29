@@ -1,10 +1,11 @@
 import { Home } from "@/components/Home";
 import { Metadata } from "next";
-import Script from "next/script";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Home - Professional Mouse Testing Tools",
-  description: "Test your mouse like a pro with our suite of professional free tools: CPS Test, Double Click Test, Tracking & Jitter, and more.",
+  title: { absolute: "Mouse Test Online - Check Clicks, Scroll & Sensor | TestYourMouse" },
+  description: "Free online mouse test. Check buttons, double clicks, scroll wheel, polling rate, CPS and sensor jitter in your browser. No download or registration.",
+  alternates: { canonical: "https://testyourmouse.com" },
 };
 
 export default function HomePage() {
@@ -38,37 +39,9 @@ export default function HomePage() {
           "Click Visualizer - Click visualizer",
           "Scroll Test - Scroll analyzer",
           "Tracking & Jitter - Precision test",
-          "Pro Tools - Professional tools",
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://testyourmouse.com/#faq",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "What is TestYourMouse?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "TestYourMouse is a professional suite of free tools designed to test all aspects of your gaming mouse: click speed (CPS), double clicking, precision, tracking, jitter and more.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Is TestYourMouse free to use?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes, all basic tools are 100% free and require no registration.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What is a CPS Test?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "CPS stands for Clicks Per Second. It measures how fast you can click with your mouse. A good CPS for gaming is between 5-10 clicks per second.",
-            },
-          },
+          "Polling Rate Test - Mouse report rate in Hz",
+          "Reaction Time Test - Reflexes in milliseconds",
+          "Pro Tools - Precision, cursor speed and click rhythm",
         ],
       },
     ],
@@ -76,7 +49,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Script id="structured-data" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <JsonLd data={structuredData} />
       <Home />
     </>
   );

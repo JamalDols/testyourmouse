@@ -20,6 +20,7 @@ export function CPSTest() {
   const [timeLeft, setTimeLeft] = useState(5);
   const [selectedDuration, setSelectedDuration] = useState(5);
   const [results, setResults] = useState<CPSResult[]>([]);
+  const [isCoolingDown, setIsCoolingDown] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -36,6 +37,13 @@ export function CPSTest() {
     };
   }, [isActive, timeLeft]);
 
+  // Clicks still in flight when the time runs out must not start a new test
+  useEffect(() => {
+    if (!isCoolingDown) return;
+    const timeout = setTimeout(() => setIsCoolingDown(false), 1500);
+    return () => clearTimeout(timeout);
+  }, [isCoolingDown]);
+
   const startTest = () => {
     setIsActive(true);
     setClicks(0);
@@ -44,6 +52,7 @@ export function CPSTest() {
 
   const endTest = () => {
     setIsActive(false);
+    setIsCoolingDown(true);
     const cps = Number((clicks / selectedDuration).toFixed(2));
 
     const result: CPSResult = {
@@ -58,6 +67,7 @@ export function CPSTest() {
   };
 
   const handleClick = () => {
+    if (isCoolingDown) return;
     if (!isActive) {
       startTest();
     }
@@ -83,7 +93,10 @@ export function CPSTest() {
               <button
                 key={duration}
                 onClick={() => {
-                  if (!isActive) setSelectedDuration(duration);
+                  if (isActive) return;
+                  setSelectedDuration(duration);
+                  setTimeLeft(duration);
+                  setClicks(0);
                 }}
                 disabled={isActive}
                 className={`px-4 py-2 rounded-lg transition-colors font-mono ${
@@ -103,7 +116,7 @@ export function CPSTest() {
           className="w-full max-w-md mx-auto h-48 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 hover:from-cyan-500/30 hover:to-purple-500/30 border-2 border-cyan-500/50 hover:border-cyan-500 text-cyan-400 rounded-lg transition-all transform active:scale-95 mb-6 disabled:opacity-50 glow-cyan"
         >
           <div>
-            {!isActive || timeLeft === selectedDuration ? (
+            {!isActive && !isCoolingDown ? (
               <div>
                 <p className="text-sm mb-2 tracking-wider font-mono">[START_TEST]</p>
                 <p className="text-5xl font-mono tracking-wider">CLICK</p>
@@ -111,7 +124,7 @@ export function CPSTest() {
             ) : (
               <div>
                 <p className="text-6xl mb-2 font-mono tabular-nums text-glow-cyan">{clicks}</p>
-                <p className="text-xl tracking-wider">CLICKS</p>
+                <p className="text-xl tracking-wider">{isCoolingDown ? "TIME'S UP" : "CLICKS"}</p>
               </div>
             )}
           </div>
@@ -119,7 +132,7 @@ export function CPSTest() {
 
         <div className="grid grid-cols-3 gap-4">
           <div className="p-4 bg-cyan-500/5 border border-cyan-500/30 rounded-lg">
-            <p className="text-xs text-cyan-400/70 mb-1 tracking-wider">TIME_LEFT</p>
+            <p className="text-xs text-cyan-400/70 mb-1 tracking-wider">Time Left</p>
             <div className="flex items-center justify-center gap-2">
               <Timer className="w-5 h-5 text-cyan-400" />
               <p className="text-2xl font-mono tabular-nums text-cyan-400">{timeLeft}s</p>

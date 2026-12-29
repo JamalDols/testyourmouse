@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { Zap, Clock, TrendingDown } from "lucide-react";
@@ -14,6 +14,14 @@ export function ReactionTimeTest() {
   const [startTime, setStartTime] = useState<number>(0);
   const [countdown, setCountdown] = useState<number>(0);
 
+  const readyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelReadyTimeout = () => {
+    if (readyTimeout.current) clearTimeout(readyTimeout.current);
+  };
+
+  useEffect(() => cancelReadyTimeout, []);
+
   const averageTime = results.length > 0 ? results.reduce((a, b) => a + b, 0) / results.length : 0;
 
   const bestTime = results.length > 0 ? Math.min(...results) : 0;
@@ -25,7 +33,7 @@ export function ReactionTimeTest() {
     // Random delay between 2-5 seconds
     const randomDelay = Math.random() * 3000 + 2000;
 
-    setTimeout(() => {
+    readyTimeout.current = setTimeout(() => {
       setTestState("ready");
       setStartTime(Date.now());
     }, randomDelay);
@@ -33,6 +41,7 @@ export function ReactionTimeTest() {
 
   const handleClick = () => {
     if (testState === "waiting") {
+      cancelReadyTimeout();
       setTestState("too-early");
       setTimeout(() => setTestState("idle"), 2000);
       return;
@@ -104,7 +113,7 @@ export function ReactionTimeTest() {
               testState === "ready" ? "text-green-400 animate-pulse" : testState === "waiting" ? "text-red-400" : testState === "too-early" ? "text-yellow-400" : "text-cyan-400"
             }`}
           />
-          <p className="text-5xl font-mono tracking-wider mb-2">{getMessage()}</p>
+          <p className="text-2xl sm:text-5xl font-mono tracking-wider mb-2">{getMessage()}</p>
           {testState === "waiting" && (
             <div className="flex justify-center gap-1 mt-4">
               {[0, 1, 2, 3, 4].map((i) => (

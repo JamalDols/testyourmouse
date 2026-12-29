@@ -36,12 +36,13 @@ export default function DoubleClickPage() {
       <DoubleClickTest />
 
       <SeoContent
+        path="/double-click"
         title="Mouse Double Click Test"
         description="A specialized tool to detect unintended double clicks caused by faulty mouse switches or debounce issues."
         whatIsIt={{
           title: "What is the Double Click Test?",
           content:
-            "This test is designed to identify a specific hardware failure known as 'double clicking'. This occurs when a single physical click of the mouse button sends two or more electrical signals to the computer. This tool counts your clicks and alerts you if two clicks happen within a suspiciously short timeframe (usually under 80-100ms), which is physically impossible for a human to do intentionally.",
+            "This test is designed to identify a specific hardware failure known as 'double clicking'. This occurs when a single physical click of the mouse button sends two or more electrical signals to the computer. This tool counts your clicks and alerts you if two clicks happen within a suspiciously short timeframe (under 80 ms), which is faster than most people can double click on purpose.",
         }}
         whyItFails={{
           title: "Why do mice double click?",

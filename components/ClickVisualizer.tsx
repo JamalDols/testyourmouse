@@ -8,7 +8,7 @@ import { Mouse, Circle } from "lucide-react";
 
 interface ClickEvent {
   id: number;
-  button: "left" | "right" | "middle";
+  button: "left" | "right" | "middle" | "side";
   timestamp: string;
 }
 
@@ -16,19 +16,22 @@ export function ClickVisualizer() {
   const [leftCount, setLeftCount] = useState(0);
   const [rightCount, setRightCount] = useState(0);
   const [middleCount, setMiddleCount] = useState(0);
+  const [sideCount, setSideCount] = useState(0);
   const [clickLog, setClickLog] = useState<ClickEvent[]>([]);
   const [activeButton, setActiveButton] = useState<string | null>(null);
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    const button = e.button === 0 ? "left" : e.button === 2 ? "right" : "middle";
+    const button = e.button === 0 ? "left" : e.button === 2 ? "right" : e.button === 1 ? "middle" : "side";
 
     if (button === "left") setLeftCount((prev) => prev + 1);
     if (button === "right") setRightCount((prev) => prev + 1);
     if (button === "middle") setMiddleCount((prev) => prev + 1);
 
+    if (button === "side") setSideCount((prev) => prev + 1);
+
     const newEvent: ClickEvent = {
-      id: Date.now(),
+      id: Date.now() + Math.random(),
       button,
       timestamp: new Date().toLocaleTimeString("es-ES"),
     };
@@ -42,6 +45,7 @@ export function ClickVisualizer() {
     setLeftCount(0);
     setRightCount(0);
     setMiddleCount(0);
+    setSideCount(0);
     setClickLog([]);
   };
 
@@ -56,10 +60,14 @@ export function ClickVisualizer() {
             handleClick(e);
           }}
           onMouseDown={(e) => {
-            if (e.button === 1) {
+            if (e.button === 1 || e.button === 3 || e.button === 4) {
               e.preventDefault();
               handleClick(e);
             }
+          }}
+          onMouseUp={(e) => {
+            // Keep the side buttons from navigating back or forward during the test
+            if (e.button === 3 || e.button === 4) e.preventDefault();
           }}
         >
           {/* Grid pattern */}
@@ -75,7 +83,7 @@ export function ClickVisualizer() {
             <Mouse className="w-16 h-16 mx-auto text-cyan-400/50" />
             <div>
               <p className="text-cyan-400/70 tracking-wide">[CLICK_DETECTION_ZONE]</p>
-              <p className="text-sm text-gray-500 mt-2 font-mono">LEFT • RIGHT • MIDDLE</p>
+              <p className="text-sm text-gray-500 mt-2 font-mono">LEFT • RIGHT • MIDDLE • SIDE</p>
             </div>
           </div>
 
@@ -90,7 +98,7 @@ export function ClickVisualizer() {
           )}
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <Card className="p-4 bg-cyan-500/5 border-cyan-500/30 hover:border-cyan-500/50 transition-colors">
             <div className="flex items-center gap-2 mb-2">
               <Circle className="w-4 h-4 fill-cyan-500 text-cyan-500 animate-pulse" />
@@ -113,6 +121,14 @@ export function ClickVisualizer() {
               <span className="text-xs text-green-400/70 tracking-wider">MID_BTN</span>
             </div>
             <p className="text-3xl text-green-400 font-mono tabular-nums">{middleCount.toString().padStart(4, "0")}</p>
+          </Card>
+
+          <Card className="p-4 bg-green-500/5 border-green-500/30 hover:border-green-500/50 transition-colors">
+            <div className="flex items-center gap-2 mb-2">
+              <Circle className="w-4 h-4 fill-green-500 text-green-500 animate-pulse" />
+              <span className="text-xs text-green-400/70 tracking-wider">SIDE_BTN</span>
+            </div>
+            <p className="text-3xl text-green-400 font-mono tabular-nums">{sideCount.toString().padStart(4, "0")}</p>
           </Card>
         </div>
 

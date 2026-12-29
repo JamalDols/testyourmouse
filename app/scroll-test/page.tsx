@@ -3,15 +3,15 @@ import { SeoContent } from "@/components/SeoContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mouse Scroll Test - Check Wheel Speed & Precision",
-  description: "Test your mouse scroll wheel speed and precision. Measure pixels per second, detect scrolling issues, and verify encoder health.",
+  title: "Mouse Scroll Test - Check Your Scroll Wheel",
+  description: "Test your mouse scroll wheel online. Count every step up and down, see the size of each one and detect a wheel that skips or jumps in the wrong direction.",
   keywords: ["scroll test", "mouse wheel test", "scroll wheel checker", "wheel precision", "mouse scroll tester"],
   alternates: {
     canonical: "https://testyourmouse.com/scroll-test",
   },
   openGraph: {
-    title: "Mouse Scroll Test - Check Wheel Speed & Precision",
-    description: "Test your mouse scroll wheel speed and precision. Measure pixels per second, detect scrolling issues, and verify encoder health.",
+    title: "Mouse Scroll Test - Check Your Scroll Wheel",
+    description: "Test your mouse scroll wheel online. Count every step up and down, see the size of each one and detect a wheel that skips or jumps in the wrong direction.",
     url: "https://testyourmouse.com/scroll-test",
     type: "website",
     images: [
@@ -30,18 +30,19 @@ export default function ScrollTestPage() {
     <div className="space-y-12">
       <div className="text-center space-y-4">
         <h1 className="text-4xl font-bold text-cyan-400">Scroll Test</h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">Test your mouse scroll wheel speed and precision. Measure pixels per second and verify smooth scrolling.</p>
+        <p className="text-gray-400 max-w-2xl mx-auto">Scroll inside the area below. Every step is counted and logged with its direction and size.</p>
       </div>
 
       <ScrollTest />
 
       <SeoContent
+        path="/scroll-test"
         title="Mouse Scroll Wheel Test"
-        description="A diagnostic tool to measure scroll wheel speed (pixels/sec) and verify the precision of your mouse encoder."
+        description="A diagnostic tool that logs the direction and size of every scroll wheel step to find encoder problems."
         whatIsIt={{
           title: "What is the Scroll Test?",
           content:
-            "This test measures the responsiveness and speed of your mouse's scroll wheel. It tracks the number of pixels scrolled vertically and calculates your scrolling speed in Pixels Per Second. It's useful for verifying that your scroll wheel is registering every 'step' or 'notch' correctly without skipping.",
+            "This test counts every step of your scroll wheel, up and down, and logs the size of each one. It's useful for verifying that the wheel registers every notch, in the right direction and without skipping.",
         }}
         whyItFails={{
           title: "Why does scrolling fail?",
@@ -51,7 +52,7 @@ export default function ScrollTestPage() {
         howToInterpret={{
           title: "How to Interpret the Results",
           content:
-            "Scroll slowly one notch at a time. The test should register a consistent pixel amount (usually 100px per notch, depending on OS settings) for each step. If the value is inconsistent or zero for some notches, your encoder is dirty or failing. High-speed scrolling should result in a smooth, high 'Max Speed' value without stuttering.",
+            "Scroll slowly one notch at a time. The test should register a consistent pixel amount (usually 100px per notch, depending on OS settings) for each step. If the value is inconsistent or zero for some notches, your encoder is dirty or failing. Then scroll fast in one direction: the counter for the opposite direction should not move.",
         }}
         faqs={[
           {

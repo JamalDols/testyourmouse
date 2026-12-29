@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Cookie, X } from "lucide-react";
 import { Button } from "./ui/button";
+import { getConsent, onOpenConsentSettings, saveConsent } from "@/lib/consent";
 
 // Declare gtag function for TypeScript
 declare global {
@@ -44,7 +45,7 @@ export function CookieConsent() {
     });
 
     // Check if user has already given consent
-    const consent = localStorage.getItem("cookie-consent");
+    const consent = getConsent();
 
     if (!consent) {
       // No consent decision yet - show banner
@@ -58,6 +59,8 @@ export function CookieConsent() {
       updateConsent("denied");
     }
   }, [isProduction]);
+
+  useEffect(() => onOpenConsentSettings(() => setIsVisible(true)), []);
 
   const updateConsent = (value: "granted" | "denied") => {
     window.gtag("consent", "update", {
@@ -90,8 +93,7 @@ export function CookieConsent() {
 
   const handleAccept = () => {
     // Save consent choice
-    localStorage.setItem("cookie-consent", "accepted");
-    localStorage.setItem("cookie-consent-date", new Date().toISOString());
+    saveConsent("accepted");
 
     // Update consent to granted
     updateConsent("granted");
@@ -112,8 +114,8 @@ export function CookieConsent() {
 
   const handleReject = () => {
     // Save rejection choice
-    localStorage.setItem("cookie-consent", "rejected");
-    localStorage.setItem("cookie-consent-date", new Date().toISOString());
+    const wasAccepted = getConsent() === "accepted";
+    saveConsent("rejected");
 
     // Update consent to denied
     updateConsent("denied");
@@ -127,6 +129,9 @@ export function CookieConsent() {
 
     // Hide banner
     setIsVisible(false);
+
+    // Scripts that are already running can only be stopped by a reload
+    if (wasAccepted) window.location.reload();
   };
 
   if (!isVisible) return null;
@@ -158,7 +163,7 @@ export function CookieConsent() {
                 <h3 className="text-xl font-semibold text-cyan-400">🍪 We value your privacy</h3>
                 <p className="text-gray-300 text-sm leading-relaxed">
                   We use cookies and similar technologies to improve your experience, analyze site traffic, and personalize content. By clicking "Accept All", you consent to the use of cookies for
-                  analytics and marketing purposes.
+                  analytics and advertising.
                 </p>
                 <p className="text-gray-400 text-xs">
                   Read our{" "}

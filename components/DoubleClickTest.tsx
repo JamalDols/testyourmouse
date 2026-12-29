@@ -5,6 +5,9 @@ import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 
+// A worn switch bounces within a few dozen ms. Deliberate double clicks are slower than this.
+const FAULTY_INTERVAL_MS = 80;
+
 interface DoubleClickResult {
   id: number;
   isDoubleClick: boolean;
@@ -22,15 +25,14 @@ export function DoubleClickTest() {
     const now = Date.now();
     const interval = now - lastClickTime.current;
 
-    // Si el intervalo es menor a 300ms, se considera doble click
-    const isDoubleClick = interval < 300 && lastClickTime.current !== 0;
+    const isDoubleClick = interval < FAULTY_INTERVAL_MS && lastClickTime.current !== 0;
 
     if (isDoubleClick) {
       setUnintendedDoubleClicks((prev) => prev + 1);
     }
 
     const result: DoubleClickResult = {
-      id: now,
+      id: now + Math.random(),
       isDoubleClick,
       interval: lastClickTime.current === 0 ? 0 : interval,
       timestamp: new Date().toLocaleTimeString("es-ES"),
@@ -54,7 +56,7 @@ export function DoubleClickTest() {
     <div className="max-w-4xl mx-auto space-y-6">
       <Card className="p-8 text-center bg-[#12121a] border-cyan-500/30">
         <h2 className="text-xl mb-4 text-cyan-400 tracking-wide">[DOUBLE_CLICK_DETECTOR]</h2>
-        <p className="text-gray-400 mb-6 font-mono text-sm">// Click individuales detectados automáticamente</p>
+        <p className="text-gray-400 mb-6 font-mono text-sm">// Click once at a time. Two clicks under 80 ms apart count as a double click</p>
 
         <button
           onClick={handleTestClick}

@@ -49,6 +49,7 @@ function JitterTest() {
   const [jitterScore, setJitterScore] = useState<number | null>(null);
   const [maxDeviation, setMaxDeviation] = useState<number | null>(null);
   const [avgDeviation, setAvgDeviation] = useState<number | null>(null);
+  const pointsRef = useRef<{ x: number; y: number; timestamp: number }[]>([]);
   const intervalRef = useRef<number | null>(null);
   const centerPoint = useRef<{ x: number; y: number } | null>(null);
 
@@ -70,6 +71,14 @@ function JitterTest() {
     window.addEventListener("resize", updateSize);
     return () => window.removeEventListener("resize", updateSize);
   }, []);
+
+  // Stop the countdown when leaving the test
+  useEffect(
+    () => () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    },
+    []
+  );
 
   const drawCanvas = () => {
     const canvas = canvasRef.current;
@@ -156,7 +165,8 @@ function JitterTest() {
       centerPoint.current = { x, y };
     }
 
-    setPoints((prev) => [...prev, { x, y, timestamp: Date.now() }]);
+    pointsRef.current = [...pointsRef.current, { x, y, timestamp: Date.now() }];
+    setPoints(pointsRef.current);
   };
 
   const startTest = () => {
@@ -167,15 +177,13 @@ function JitterTest() {
     setMaxDeviation(null);
     setAvgDeviation(null);
     centerPoint.current = null;
+    pointsRef.current = [];
 
+    let remaining = 10;
     intervalRef.current = window.setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          stopTest();
-          return 0;
-        }
-        return prev - 1;
-      });
+      remaining -= 1;
+      setTimeLeft(remaining);
+      if (remaining <= 0) stopTest();
     }, 1000);
   };
 
@@ -189,7 +197,15 @@ function JitterTest() {
   };
 
   const calculateJitter = () => {
-    if (points.length < 10) return;
+    // Read from the ref: the countdown callback holds the state from when the test started
+    const points = pointsRef.current;
+    // A mouse that stays still sends no movement at all, which is a perfect result
+    if (points.length < 2) {
+      setMaxDeviation(0);
+      setAvgDeviation(0);
+      setJitterScore(100);
+      return;
+    }
 
     // Calculate center point (average position)
     const center = {
@@ -223,6 +239,7 @@ function JitterTest() {
     setMaxDeviation(null);
     setAvgDeviation(null);
     centerPoint.current = null;
+    pointsRef.current = [];
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
@@ -404,7 +421,8 @@ function TrackingTest() {
 
       const angle1 = Math.atan2(dy1, dx1);
       const angle2 = Math.atan2(dy2, dx2);
-      const angleDiff = Math.abs(angle1 - angle2);
+      const rawDiff = Math.abs(angle1 - angle2);
+      const angleDiff = Math.min(rawDiff, 2 * Math.PI - rawDiff);
 
       totalDeviation += angleDiff;
     }

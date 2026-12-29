@@ -1,5 +1,8 @@
 import { MetadataRoute } from "next";
 
+// Update when the content changes: a date that moves on every build teaches Google to ignore it.
+const LAST_MODIFIED = "2026-12-29";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://testyourmouse.com";
 
@@ -11,13 +14,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/cps-test", priority: 0.9 },
     { path: "/scroll-test", priority: 0.8 },
     { path: "/tracking-jitter", priority: 0.8 },
+    { path: "/polling-rate-test", priority: 0.8 },
+    { path: "/reaction-time-test", priority: 0.8 },
     { path: "/pro-tools", priority: 0.7 },
     { path: "/privacy-policy", priority: 0.3 },
   ];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: new Date(),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "weekly" as const,
     priority: route.priority,
   }));

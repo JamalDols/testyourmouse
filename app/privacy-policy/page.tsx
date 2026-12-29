@@ -3,13 +3,13 @@ import { Card } from "@/components/ui/card";
 import { Shield, Cookie, Eye, Lock, Mail, Calendar } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - TestYourMouse",
+  title: "Privacy Policy",
   description: "Learn about how TestYourMouse collects, uses, and protects your personal information and data.",
   alternates: {
     canonical: "https://testyourmouse.com/privacy-policy",
   },
   openGraph: {
-    title: "Privacy Policy - TestYourMouse",
+    title: "Privacy Policy",
     description: "Learn about how TestYourMouse collects, uses, and protects your personal information and data.",
     url: "https://testyourmouse.com/privacy-policy",
     type: "website",
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="text-4xl font-bold text-cyan-400">Privacy Policy</h1>
         <p className="text-gray-400 flex items-center justify-center gap-2">
           <Calendar className="w-4 h-4" />
-          Last updated: October 30, 2025
+          Last updated: December 29, 2026
         </p>
       </div>
 
@@ -138,6 +138,29 @@ export default function PrivacyPolicyPage() {
         </div>
       </Card>
 
+      {/* Advertising */}
+      <Card className="p-6 bg-[#12121a] border-cyan-500/30 space-y-4">
+        <h2 className="text-2xl font-semibold text-cyan-400">Advertising (Google AdSense)</h2>
+
+        <div className="space-y-3 text-sm text-gray-300">
+          <p>
+            We show ads through Google AdSense to keep the tools free. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.
+            Google&apos;s advertising cookies enable it and its partners to serve ads based on those visits. We only load ads if you accept cookies.
+          </p>
+          <p>
+            You can opt out of personalized advertising in{" "}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">
+              Google Ads Settings
+            </a>{" "}
+            and read{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline hover:text-cyan-300">
+              how Google uses data from sites that use its services
+            </a>
+            .
+          </p>
+        </div>
+      </Card>
+
       {/* Data Security */}
       <Card className="p-6 bg-[#12121a] border-cyan-500/30 space-y-4">
         <div className="flex items-center gap-3">
@@ -168,7 +191,7 @@ export default function PrivacyPolicyPage() {
             <li>Withdraw consent for cookie usage</li>
           </ul>
           <p className="text-cyan-400/80 mt-3">
-            To manage your cookie preferences, you can clear your browser cookies or adjust your cookie consent at any time by clearing your browser's local storage.
+            To manage your cookie preferences, you can clear your browser cookies or change your choice at any time with the "Cookie Settings" link at the bottom of every page.
           </p>
         </div>
       </Card>
@@ -182,6 +205,7 @@ export default function PrivacyPolicyPage() {
           <p className="mt-3">Third-party services we use:</p>
           <ul className="list-disc list-inside space-y-1 text-gray-400 ml-4">
             <li>Google Analytics (analytics and reporting)</li>
+            <li>Google AdSense (advertising)</li>
             <li>Google Tag Manager (tag management)</li>
             <li>Vercel (hosting and CDN)</li>
           </ul>

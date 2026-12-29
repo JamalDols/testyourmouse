@@ -22,7 +22,7 @@ export function NavLink({ href, children, isPro = false }: NavLinkProps) {
     <Link
       href={href}
       onClick={handleClick}
-      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors relative ${
+      className={`px-3 py-2 rounded-md text-sm font-medium transition-colors relative ${
         isPro ? "text-purple-400/70 hover:text-purple-400 hover:bg-purple-500/10" : isActive ? "text-cyan-400 bg-cyan-500/10" : "text-cyan-400/70 hover:text-cyan-400 hover:bg-cyan-500/10"
       }`}
     >

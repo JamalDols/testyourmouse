@@ -1,14 +1,11 @@
 import { Card } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookOpen, HelpCircle, AlertTriangle, Activity } from "lucide-react";
-import Script from "next/script";
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
+import { AdUnit } from "@/components/AdUnit";
+import { FaqSection, type FaqItem } from "@/components/FaqSection";
+import { JsonLd } from "@/components/JsonLd";
 
 interface SeoContentProps {
+  path: string;
   title: string;
   description: string;
   whatIsIt: {
@@ -27,14 +24,16 @@ interface SeoContentProps {
   applicationCategory?: string;
 }
 
-export function SeoContent({ title, description, whatIsIt, whyItFails, howToInterpret, faqs, applicationCategory = "UtilityApplication" }: SeoContentProps) {
+export function SeoContent({ path, title, description, whatIsIt, whyItFails, howToInterpret, faqs, applicationCategory = "UtilitiesApplication" }: SeoContentProps) {
   // Generate Schema.org JSON-LD
   const softwareAppSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: title,
+    url: `https://testyourmouse.com${path}`,
     applicationCategory: applicationCategory,
     operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -43,24 +42,10 @@ export function SeoContent({ title, description, whatIsIt, whyItFails, howToInte
     description: description,
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
     <section className="mt-16 max-w-4xl mx-auto space-y-8">
       {/* Schema Markup */}
-      <Script id="software-app-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }} />
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={softwareAppSchema} />
 
       <div className="flex items-center gap-3 mb-6">
         <BookOpen className="w-6 h-6 text-cyan-400" />
@@ -96,18 +81,11 @@ export function SeoContent({ title, description, whatIsIt, whyItFails, howToInte
         <p className="text-gray-300 text-sm leading-relaxed">{howToInterpret.content}</p>
       </Card>
 
-      {/* FAQs */}
-      <div className="space-y-4">
-        <h3 className="text-xl font-medium text-gray-200 pl-2">Frequently Asked Questions</h3>
-        <Accordion type="single" collapsible className="w-full">
-          {faqs.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`} className="border-cyan-500/20">
-              <AccordionTrigger className="text-gray-300 hover:text-cyan-400 hover:no-underline px-4">{faq.question}</AccordionTrigger>
-              <AccordionContent className="text-gray-400 px-4 pb-4">{faq.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
+      <AdUnit placement="content" />
+
+      <FaqSection faqs={faqs} />
+
+      <AdUnit placement="bottom" />
     </section>
   );
 }

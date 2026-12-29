@@ -12,8 +12,9 @@ export function ScrollTest() {
   const [downScrolls, setDownScrolls] = useState(0);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-  const handleWheel = (e: React.WheelEvent) => {
+  const handleWheel = (e: WheelEvent) => {
     e.preventDefault();
+    if (e.deltaY === 0) return;
 
     const delta = e.deltaY;
     const direction: "up" | "down" = delta > 0 ? "down" : "up";
@@ -36,6 +37,14 @@ export function ScrollTest() {
     setScrollEvents((prev) => [event, ...prev].slice(0, 30));
   };
 
+  // React registers onWheel as passive, so preventDefault() would not stop the page from scrolling
+  useEffect(() => {
+    const area = scrollAreaRef.current;
+    if (!area) return;
+    area.addEventListener("wheel", handleWheel, { passive: false });
+    return () => area.removeEventListener("wheel", handleWheel);
+  }, []);
+
   const reset = () => {
     setScrollEvents([]);
     setScrollPosition(50);
@@ -52,7 +61,7 @@ export function ScrollTest() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-          <Card ref={scrollAreaRef} className="h-96 overflow-hidden relative cursor-pointer bg-[#0a0a0f] border-cyan-500/30 hover:border-cyan-500/50 transition-colors" onWheel={handleWheel}>
+          <Card ref={scrollAreaRef} className="h-96 overflow-hidden relative cursor-pointer bg-[#0a0a0f] border-cyan-500/30 hover:border-cyan-500/50 transition-colors">
             <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-purple-500/5 to-cyan-500/5" />
 
             {/* Grid pattern */}
