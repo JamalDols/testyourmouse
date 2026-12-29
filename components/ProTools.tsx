@@ -59,7 +59,7 @@ export function ProTools() {
       });
       window.history.replaceState({}, "", "/pro-tools");
     } else if (donationCanceled === "true") {
-      toast.info("Donation Canceled", {
+      toast.info("Tip canceled", {
         description: "Maybe next time! Thanks for considering it.",
         duration: 4000,
       });

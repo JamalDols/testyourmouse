@@ -15,13 +15,13 @@ export async function POST(req: NextRequest) {
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      submit_type: "donate",
+      submit_type: "pay",
       line_items: [
         {
           price_data: {
             currency: "usd",
             product_data: {
-              name: "Donation to TestYourMouse",
+              name: "Tip for TestYourMouse",
               description: "Thank you for helping keep the tools free!",
             },
             unit_amount: Math.round(amount * 100), // Convert to cents
@@ -40,6 +40,6 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     // Stripe messages can mention the account or part of the API key: log them, don't send them to the visitor
     console.error("Donation error:", error);
-    return NextResponse.json({ error: "Donations aren't available right now. Please try again later." }, { status: 502 });
+    return NextResponse.json({ error: "Tips aren't available right now. Please try again later." }, { status: 502 });
   }
 }

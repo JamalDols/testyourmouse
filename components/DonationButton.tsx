@@ -49,11 +49,11 @@ export function DonationButton() {
       <DialogTrigger asChild>
         <button
           onClick={trackDonationClick}
-          aria-label="Donate"
+          aria-label="Support TestYourMouse"
           className="group fixed bottom-4 right-4 z-40 flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-yellow-400/60 bg-[#12121a] px-3 text-sm font-medium text-yellow-400 shadow-lg shadow-black/40 transition-colors hover:border-yellow-400 hover:bg-yellow-400 hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
         >
           <Coffee className="size-5 transition-transform group-hover:-rotate-12 motion-reduce:transform-none" aria-hidden="true" />
-          <span className="hidden sm:inline">Donate</span>
+          <span className="hidden sm:inline">Support</span>
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[400px] bg-[#12121a] border-yellow-400/30 text-gray-100">
@@ -62,7 +62,7 @@ export function DonationButton() {
             <Coffee className="size-6" aria-hidden="true" />
             Buy me a coffee
           </DialogTitle>
-          <DialogDescription className="text-left text-gray-400">All the tests are free. A donation helps keep them that way.</DialogDescription>
+          <DialogDescription className="text-left text-gray-400">All the tests are free. A tip helps keep them that way.</DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} noValidate className="grid gap-4 pt-2">
@@ -114,7 +114,7 @@ export function DonationButton() {
             className="flex h-12 items-center justify-center gap-2 rounded-lg bg-yellow-400 font-bold text-gray-900 transition-colors hover:bg-yellow-300 disabled:opacity-60"
           >
             {isLoading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-            {isLoading ? "Opening Stripe..." : isValid ? `Donate $${value}` : "Donate"}
+            {isLoading ? "Opening Stripe..." : isValid ? `Tip $${value}` : "Tip"}
           </button>
           <p className="text-center text-xs text-gray-500">Secure payment with Stripe</p>
         </form>
