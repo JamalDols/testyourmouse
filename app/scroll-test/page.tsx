@@ -3,14 +3,14 @@ import { SeoContent } from "@/components/SeoContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mouse Scroll Test - Check Your Scroll Wheel",
+  title: "Mouse Scroll Test - Check Wheel Speed & Precision",
   description: "Test your mouse scroll wheel online. Count every step up and down, see the size of each one and detect a wheel that skips or jumps in the wrong direction.",
   keywords: ["scroll test", "mouse wheel test", "scroll wheel checker", "wheel precision", "mouse scroll tester"],
   alternates: {
     canonical: "https://testyourmouse.com/scroll-test",
   },
   openGraph: {
-    title: "Mouse Scroll Test - Check Your Scroll Wheel",
+    title: "Mouse Scroll Test - Check Wheel Speed & Precision",
     description: "Test your mouse scroll wheel online. Count every step up and down, see the size of each one and detect a wheel that skips or jumps in the wrong direction.",
     url: "https://testyourmouse.com/scroll-test",
     type: "website",

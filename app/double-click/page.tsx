@@ -3,14 +3,14 @@ import { SeoContent } from "@/components/SeoContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Double Click Test - Is Your Mouse Double Clicking?",
+  title: "Double Click Test - Check Mouse Switch Health",
   description: "Test your mouse for double clicking issues. Detect faulty switches, debounce problems, and verify if your mouse is clicking twice when it shouldn't.",
   keywords: ["double click test", "mouse double click", "click stability", "mouse defect test", "button bouncing"],
   alternates: {
     canonical: "https://testyourmouse.com/double-click",
   },
   openGraph: {
-    title: "Double Click Test - Is Your Mouse Double Clicking?",
+    title: "Double Click Test - Check Mouse Switch Health",
     description: "Test your mouse for double clicking issues. Detect faulty switches, debounce problems, and verify if your mouse is clicking twice when it shouldn't.",
     url: "https://testyourmouse.com/double-click",
     type: "website",
