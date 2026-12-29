@@ -88,9 +88,10 @@ export function ClickVisualizer() {
           </div>
 
           {activeButton && (
-            <div className="absolute inset-0 pointer-events-none z-20">
+            // Centered with flex: animate-ping replaces the transform, so translate-based centering is lost
+            <div className="absolute inset-0 pointer-events-none z-20 flex items-center justify-center">
               <div
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full animate-ping ${
+                className={`w-32 h-32 rounded-full animate-ping ${
                   activeButton === "left" ? "bg-cyan-500/40 glow-cyan" : activeButton === "right" ? "bg-purple-500/40 glow-purple" : "bg-green-500/40 glow-green"
                 }`}
               />
